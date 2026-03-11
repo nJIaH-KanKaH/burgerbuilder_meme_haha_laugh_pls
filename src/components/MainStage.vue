@@ -31,7 +31,9 @@ function onTrashDragOver(e: DragEvent) {
     e.stopPropagation()
     if (e.dataTransfer?.types?.includes('application/x-burger-slot')) {
         e.dataTransfer.dropEffect = 'move'
-        e.currentTarget?.classList.add('trash-drag-over')
+        if(e.currentTarget instanceof HTMLElement) {
+            (e.currentTarget as HTMLElement)?.classList?.add('trash-drag-over')
+        }
     }
 }
 
